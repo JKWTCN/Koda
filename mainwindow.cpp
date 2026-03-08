@@ -28,10 +28,10 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
     , m_currentImageIndex(-1)
     , m_scaleFactor(DEFAULT_SCALE)
+    , m_baseScaleFactor(1.0)
     , m_settings(&AppSettings::instance())
     , m_cropWidget(nullptr)
     , m_isCropMode(false)
-    , m_imageLabelBackup(nullptr)
     , m_historyPosition(-1)
     , m_isNavigatingHistory(false)
 {
@@ -91,6 +91,7 @@ void MainWindow::initializeUI()
 
     // 防止子控件抢占焦点
     ui->imageLabel->setFocusPolicy(Qt::NoFocus);
+    ui->scrollArea->setFocusPolicy(Qt::NoFocus);
     ui->sliderZoom->setFocusPolicy(Qt::NoFocus);
     ui->lblResolution->setFocusPolicy(Qt::NoFocus);
     ui->lblFileSize->setFocusPolicy(Qt::NoFocus);
@@ -109,6 +110,9 @@ void MainWindow::initializeUI()
 
     // 初始化缩放滑块
     ui->sliderZoom->setValue(100);
+    // 修改滑块范围为 10-800%
+    ui->sliderZoom->setMinimum(10);
+    ui->sliderZoom->setMaximum(800);
     updateZoomDisplay(DEFAULT_SCALE);
 
     // 更新状态栏
@@ -173,10 +177,13 @@ void MainWindow::resizeEvent(QResizeEvent *event)
 {
     QMainWindow::resizeEvent(event);
 
-    // 如果有图片加载，重新调整显示
     if (!m_currentImage.isNull()) {
         // 使用单次定时器延迟处理，避免频繁调整
         QTimer::singleShot(0, this, [this]() {
+            // 重新计算基准缩放比例
+            m_baseScaleFactor = calculateBaseScaleFactor();
+
+            // 保持当前滑块的缩放设置
             int zoomValue = ui->sliderZoom->value();
             double scale = zoomValue / 100.0;
             scaleImage(scale);
@@ -396,6 +403,7 @@ void MainWindow::on_actionAbout_triggered()
 
 void MainWindow::on_sliderZoom_valueChanged(int value)
 {
+    // 直接使用滑块值作为缩放比例
     double scale = value / 100.0;
     scaleImage(scale);
 }
@@ -498,41 +506,15 @@ void MainWindow::loadImage()
     }
 
     // 根据当前缩放设置显示图像
-    // 重置缩放为100%，或者使用当前缩放滑块的值
-    int zoomValue = ui->sliderZoom->value();
-    double scale = zoomValue / 100.0;
+    // 计算自适应基准缩放比例
+    m_baseScaleFactor = calculateBaseScaleFactor();
 
-    if (scale == 1.0) {
-        // 如果缩放为100%，显示适配窗口大小的图像
-        QPixmap pixmap = ImageUtils::imageToPixmap(m_currentImage);
+    // 直接使用自适应缩放比例，设置滑块为实际缩放百分比
+    int zoomPercent = static_cast<int>(m_baseScaleFactor * 100);
+    ui->sliderZoom->setValue(zoomPercent);
 
-        // 确保pixmap有效
-        if (!pixmap.isNull()) {
-            // 获取 imageLabel 的可用大小（减去一些边距）
-            QSize availableSize = ui->imageLabel->size();
-            if (availableSize.width() > 20 && availableSize.height() > 20) {
-                availableSize -= QSize(20, 20); // 减去边距
-            }
-
-            // 如果图片太大，缩放到适应可用空间
-            if (m_currentImage.width() > availableSize.width() ||
-                m_currentImage.height() > availableSize.height()) {
-                pixmap = pixmap.scaled(
-                    availableSize,
-                    Qt::KeepAspectRatio,
-                    Qt::SmoothTransformation
-                );
-            }
-
-            ui->imageLabel->setPixmap(pixmap);
-            ui->imageLabel->setAlignment(Qt::AlignCenter);
-        } else {
-            ui->imageLabel->setText(tr("图片显示错误"));
-        }
-    } else {
-        // 否则应用缩放
-        scaleImage(scale);
-    }
+    // 应用缩放
+    scaleImage(m_baseScaleFactor);
 
     // 更新信息显示
     updateImageInfo();
@@ -800,37 +782,43 @@ void MainWindow::classifyImage(int keyIndex)
     }
 }
 
+double MainWindow::calculateBaseScaleFactor() const
+{
+    if (m_currentImage.isNull()) {
+        return 1.0;
+    }
+
+    // 获取 scrollArea 的可用空间（减去边距和滚动条）
+    QSize availableSize = ui->scrollArea ? ui->scrollArea->size() : QSize(1200, 800);
+    if (availableSize.width() > 40 && availableSize.height() > 40) {
+        availableSize -= QSize(40, 40);
+    }
+
+    // 计算宽度和高度的缩放比例
+    double widthRatio = static_cast<double>(availableSize.width()) / m_currentImage.width();
+    double heightRatio = static_cast<double>(availableSize.height()) / m_currentImage.height();
+
+    // 取较小值以确保图片完全适应窗口
+    double baseScale = qMin(widthRatio, heightRatio);
+
+    // 不放大小图片，最大为 1.0（原始大小）
+    return qMin(baseScale, 1.0);
+}
+
 void MainWindow::scaleImage(double scale)
 {
     if (m_currentImage.isNull()) {
         return;
     }
 
-    // 限制缩放范围
-    scale = qBound(MIN_SCALE, scale, MAX_SCALE);
+    // 更新存储的缩放因子（用于调试和状态追踪）
     m_scaleFactor = scale;
 
     // 计算目标尺寸
     int targetWidth = static_cast<int>(m_currentImage.width() * scale);
     int targetHeight = static_cast<int>(m_currentImage.height() * scale);
 
-    // 获取 imageLabel 的可用大小（减去一些边距）
-    QSize availableSize = ui->imageLabel->size();
-    if (availableSize.width() > 20 && availableSize.height() > 20) {
-        availableSize -= QSize(20, 20); // 减去边距
-
-        // 如果缩放后的图片会超出可用空间，限制其大小
-        if (targetWidth > availableSize.width() || targetHeight > availableSize.height()) {
-            QSize scaledSize = QSize(targetWidth, targetHeight).scaled(
-                availableSize,
-                Qt::KeepAspectRatio
-            );
-            targetWidth = scaledSize.width();
-            targetHeight = scaledSize.height();
-        }
-    }
-
-    // 缩放图像
+    // 缩放图像（不限制大小，允许放大，ScrollArea 会处理滚动）
     QImage scaledImage = ImageUtils::scaleImage(
         m_currentImage,
         targetWidth,
@@ -853,6 +841,7 @@ void MainWindow::scaleImage(double scale)
     if (!pixmap.isNull()) {
         ui->imageLabel->setPixmap(pixmap);
         ui->imageLabel->setAlignment(Qt::AlignCenter);
+        // ScrollArea 会自动处理滚动，不需要设置 label 的大小限制
     }
 
     // 更新缩放显示
@@ -874,9 +863,6 @@ void MainWindow::startCropMode()
 
     m_isCropMode = true;
     m_originalImage = m_currentImage;
-
-    // 备份当前图片显示区域
-    m_imageLabelBackup = ui->imageLabel;
 
     // 创建裁剪控件
     if (!m_cropWidget) {
@@ -900,11 +886,11 @@ void MainWindow::startCropMode()
     int index = -1; // 在外层声明 index 变量
 
     if (layout) {
-        // 找到图片标签在布局中的位置并替换
-        index = layout->indexOf(ui->imageLabel);
+        // 找到 scrollArea 在布局中的位置并替换
+        index = layout->indexOf(ui->scrollArea);
         if (index >= 0) {
-            layout->removeWidget(ui->imageLabel);
-            ui->imageLabel->hide();
+            layout->removeWidget(ui->scrollArea);
+            ui->scrollArea->hide();
             layout->insertWidget(index, m_cropWidget);
             m_cropWidget->show();
         }
@@ -931,8 +917,11 @@ void MainWindow::startCropMode()
     // 强制布局更新，确保 cropWidget 获得正确的最终尺寸（按钮已添加）
     qApp->processEvents();
 
-    // 获取 cropWidget 的最终完整大小（按钮添加后的实际空间）
-    QSize displaySize = m_cropWidget->size();
+    // 使用 scrollArea 的大小作为显示尺寸（因为 cropWidget 会占据 scrollArea 的位置）
+    QSize displaySize = ui->scrollArea->size();
+    if (displaySize.width() > 40 && displaySize.height() > 40) {
+        displaySize -= QSize(40, 40);  // 减去边距
+    }
 
     // 传递完整大小给 cropWidget
     m_cropWidget->setImage(m_currentImage, displaySize);
@@ -964,6 +953,16 @@ void MainWindow::confirmCrop()
         ui->imageLabel->setPixmap(pixmap);
         ui->imageLabel->setAlignment(Qt::AlignCenter);
 
+        // 裁剪后重新计算基准缩放比例
+        m_baseScaleFactor = calculateBaseScaleFactor();
+
+        // 重置为自适应缩放
+        int zoomPercent = static_cast<int>(m_baseScaleFactor * 100);
+        ui->sliderZoom->setValue(zoomPercent);
+
+        // 重新应用缩放显示
+        scaleImage(m_baseScaleFactor);
+
         // 保存裁剪后的图片
         QString currentPath = m_imagePaths.at(m_currentImageIndex);
         if (ImageUtils::saveImage(m_currentImage, currentPath)) {
@@ -992,8 +991,9 @@ void MainWindow::exitCropMode()
     // 恢复原始图片显示区域
     QWidget* centralWidget = ui->centralwidget;
     QVBoxLayout* layout = qobject_cast<QVBoxLayout*>(centralWidget->layout());
-    if (layout && m_cropWidget && m_imageLabelBackup) {
+    if (layout && m_cropWidget) {
         // 移除裁剪控件
+        int cropIndex = layout->indexOf(m_cropWidget);
         layout->removeWidget(m_cropWidget);
         m_cropWidget->hide();
 
@@ -1010,14 +1010,14 @@ void MainWindow::exitCropMode()
             }
         }
 
-        // 恢复图片标签
-        int index = 1; // 图片标签在第二个位置
-        layout->insertWidget(index, m_imageLabelBackup);
-        m_imageLabelBackup->show();
+        // 恢复 scrollArea
+        layout->insertWidget(cropIndex, ui->scrollArea);
+        ui->scrollArea->show();
 
-        // 恢复当前图片
-        QPixmap pixmap = ImageUtils::imageToPixmap(m_currentImage);
-        ui->imageLabel->setPixmap(pixmap);
+        // 重新应用缩放显示
+        int zoomValue = ui->sliderZoom->value();
+        double scale = zoomValue / 100.0;
+        scaleImage(scale);
     }
 
     // 更新按钮状态

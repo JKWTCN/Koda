@@ -204,6 +204,12 @@ private:
      */
     void applyShortcut(const QString& actionId, const QKeySequence& shortcut);
 
+    /**
+     * @brief 计算让图片适应窗口的基准缩放比例
+     * @return 基准缩放比例（最大为 1.0，不放大图片）
+     */
+    double calculateBaseScaleFactor() const;
+
 private:
     Ui::MainWindow *ui;
 
@@ -213,6 +219,7 @@ private:
     QString m_currentFolderPath;       ///< 当前文件夹路径
     QImage m_currentImage;             ///< 当前加载的图像
     double m_scaleFactor;              ///< 缩放因子
+    double m_baseScaleFactor;          ///< 自适应基准缩放比例（让图片适应窗口）
 
     AppSettings* m_settings;           ///< 设置管理器
 
@@ -227,7 +234,6 @@ private:
     // 裁剪相关
     CropWidget* m_cropWidget;           ///< 裁剪控件
     bool m_isCropMode;                  ///< 是否处于裁剪模式
-    QLabel* m_imageLabelBackup;         ///< 图片显示区域备份
     QImage m_originalImage;             ///< 裁剪前的原始图片
 
     // 常量

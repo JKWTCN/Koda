@@ -69,6 +69,7 @@ else()
     shortcuteditdialog.h
     cropwidget.cpp
     cropwidget.h
+    resources.qrc
     ${TS_FILES}
   )
 endif()

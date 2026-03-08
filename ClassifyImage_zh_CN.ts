@@ -4,12 +4,12 @@
 <context>
     <name>CropWidget</name>
     <message>
-        <location filename="cropwidget.cpp" line="124"/>
+        <location filename="cropwidget.cpp" line="125"/>
         <source>没有图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="cropwidget.cpp" line="244"/>
+        <location filename="cropwidget.cpp" line="245"/>
         <source>%1 x %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -18,239 +18,239 @@
     <name>MainWindow</name>
     <message>
         <location filename="mainwindow.ui" line="14"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="248"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="249"/>
         <location filename="mainwindow.cpp" line="715"/>
         <source>图像分类工具</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="27"/>
-        <location filename="mainwindow.ui" line="354"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="277"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="289"/>
+        <location filename="mainwindow.ui" line="355"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="278"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="290"/>
         <source>上一张</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="30"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="291"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="292"/>
         <source>上一张图片 (Left Arrow)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="43"/>
-        <location filename="mainwindow.ui" line="362"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="281"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="293"/>
+        <location filename="mainwindow.ui" line="363"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="282"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="294"/>
         <source>下一张</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="46"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="295"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="296"/>
         <source>下一张图片 (Right Arrow)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="72"/>
-        <location filename="mainwindow.ui" line="319"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="261"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="297"/>
+        <location filename="mainwindow.ui" line="320"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="262"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="298"/>
         <source>裁剪</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="75"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="299"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="300"/>
         <source>裁剪当前图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="85"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="301"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="302"/>
         <source>复制</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="88"/>
-        <location filename="mainwindow.ui" line="330"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="265"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="303"/>
+        <location filename="mainwindow.ui" line="331"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="266"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="304"/>
         <source>复制图片到剪切板</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="101"/>
-        <location filename="mainwindow.ui" line="341"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="272"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="305"/>
+        <location filename="mainwindow.ui" line="342"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="273"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="306"/>
         <source>设置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="104"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="307"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="308"/>
         <source>打开设置对话框</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="mainwindow.ui" line="123"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="309"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="310"/>
         <source>打开图片或文件夹开始使用</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="144"/>
-        <location filename="mainwindow.ui" line="295"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="249"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="310"/>
+        <location filename="mainwindow.ui" line="145"/>
+        <location filename="mainwindow.ui" line="296"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="250"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="311"/>
         <location filename="mainwindow.cpp" line="244"/>
         <source>打开图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="147"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="312"/>
+        <location filename="mainwindow.ui" line="148"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="313"/>
         <source>打开单张图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="154"/>
-        <location filename="mainwindow.ui" line="303"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="253"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="314"/>
+        <location filename="mainwindow.ui" line="155"/>
+        <location filename="mainwindow.ui" line="304"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="254"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="315"/>
         <source>打开文件夹</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="157"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="316"/>
+        <location filename="mainwindow.ui" line="158"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="317"/>
         <source>打开包含图片的文件夹</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="164"/>
-        <location filename="mainwindow.ui" line="370"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="285"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="318"/>
+        <location filename="mainwindow.ui" line="165"/>
+        <location filename="mainwindow.ui" line="371"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="286"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="319"/>
         <source>系统默认打开</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="167"/>
-        <location filename="mainwindow.ui" line="373"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="287"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="320"/>
+        <location filename="mainwindow.ui" line="168"/>
+        <location filename="mainwindow.ui" line="374"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="288"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="321"/>
         <source>在系统默认程序中打开当前图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="187"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="322"/>
+        <location filename="mainwindow.ui" line="188"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="323"/>
         <location filename="mainwindow.cpp" line="722"/>
         <source>分辨率: -</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="200"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="323"/>
+        <location filename="mainwindow.ui" line="201"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="324"/>
         <location filename="mainwindow.cpp" line="723"/>
         <source>大小: -</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="213"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="324"/>
+        <location filename="mainwindow.ui" line="214"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="325"/>
         <source>缩放:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="242"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="325"/>
+        <location filename="mainwindow.ui" line="243"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="326"/>
         <source>100%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="267"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="326"/>
+        <location filename="mainwindow.ui" line="268"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="327"/>
         <source>文件</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="276"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="327"/>
+        <location filename="mainwindow.ui" line="277"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="328"/>
         <source>工具</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="284"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="328"/>
+        <location filename="mainwindow.ui" line="285"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="329"/>
         <source>帮助</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="298"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="251"/>
+        <location filename="mainwindow.ui" line="299"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="252"/>
         <source>Ctrl+O</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="306"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="255"/>
+        <location filename="mainwindow.ui" line="307"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="256"/>
         <source>Ctrl+F</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="311"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="257"/>
+        <location filename="mainwindow.ui" line="312"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="258"/>
         <source>退出</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="314"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="259"/>
+        <location filename="mainwindow.ui" line="315"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="260"/>
         <source>Ctrl+Q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="322"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="263"/>
+        <location filename="mainwindow.ui" line="323"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="264"/>
         <source>Ctrl+C</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="333"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="267"/>
+        <location filename="mainwindow.ui" line="334"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="268"/>
         <source>将当前图片复制到系统剪切板</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="336"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="270"/>
+        <location filename="mainwindow.ui" line="337"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="271"/>
         <source>Ctrl+Shift+C</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="344"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="274"/>
+        <location filename="mainwindow.ui" line="345"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="275"/>
         <source>Ctrl+S</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="349"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="276"/>
+        <location filename="mainwindow.ui" line="350"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="277"/>
         <source>关于</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="357"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="279"/>
+        <location filename="mainwindow.ui" line="358"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="280"/>
         <source>查看上一张图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.ui" line="365"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="283"/>
+        <location filename="mainwindow.ui" line="366"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_mainwindow.h" line="284"/>
         <source>查看下一张图片</source>
         <translation type="unfinished"></translation>
     </message>

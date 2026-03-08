@@ -19,8 +19,9 @@ CropWidget::CropWidget(QWidget *parent)
     setMouseTracking(true);
     setMinimumSize(200, 200);
     setAutoFillBackground(true);
+    // Dark mode background
     QPalette pal = palette();
-    pal.setColor(QPalette::Window, QColor(240, 240, 240));
+    pal.setColor(QPalette::Window, QColor(10, 10, 10));  // Dark background for image area
     setPalette(pal);
 }
 

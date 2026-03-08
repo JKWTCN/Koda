@@ -91,14 +91,36 @@ private:
     void loadImage();
 
     /**
-     * @brief 显示上一张图片
+     * @brief 显示上一张图片（历史记录回退）
      */
     void previousImage();
 
     /**
-     * @brief 显示下一张图片
+     * @brief 显示下一张图片（列表中的下一张）
      */
     void nextImage();
+
+    /**
+     * @brief 回退到历史记录中的上一个位置
+     */
+    void goBackInHistory();
+
+    /**
+     * @brief 前进到历史记录中的下一个位置
+     */
+    void goForwardInHistory();
+
+    /**
+     * @brief 检查是否可以回退
+     * @return 如果可以回退返回true
+     */
+    bool canGoBack() const;
+
+    /**
+     * @brief 检查是否可以前进
+     * @return 如果可以前进返回true
+     */
+    bool canGoForward() const;
 
     /**
      * @brief 更新窗口标题
@@ -121,11 +143,6 @@ private:
      * @param keyIndex 数字键索引（0-9）
      */
     void classifyImage(int keyIndex);
-
-    /**
-     * @brief 处理默认路径自动移动
-     */
-    void handleDefaultPath();
 
     /**
      * @brief 缩放图片
@@ -164,6 +181,11 @@ private:
     double m_scaleFactor;              ///< 缩放因子
 
     AppSettings* m_settings;           ///< 设置管理器
+
+    // 导航历史
+    QList<QString> m_navigationHistory;    ///< 导航历史记录（存储图片路径）
+    int m_historyPosition;                  ///< 当前在历史记录中的位置
+    bool m_isNavigatingHistory;             ///< 是否正在历史导航中（避免重复记录）
 
     // 裁剪相关
     CropWidget* m_cropWidget;           ///< 裁剪控件

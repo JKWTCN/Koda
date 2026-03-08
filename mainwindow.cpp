@@ -30,6 +30,8 @@ MainWindow::MainWindow(QWidget *parent)
     , m_cropWidget(nullptr)
     , m_isCropMode(false)
     , m_imageLabelBackup(nullptr)
+    , m_historyPosition(-1)
+    , m_isNavigatingHistory(false)
 {
     ui->setupUi(this);
     initializeUI();
@@ -265,6 +267,11 @@ void MainWindow::openImage(const QString& filePath)
     m_currentImageIndex = 0;
     m_currentFolderPath = fileInfo.absolutePath();
 
+    // 重置历史记录
+    m_navigationHistory.clear();
+    m_historyPosition = -1;
+    m_isNavigatingHistory = false;
+
     loadImage();
 }
 
@@ -292,6 +299,12 @@ void MainWindow::openFolder(const QString& folderPath)
     }
 
     m_currentImageIndex = 0;
+
+    // 重置历史记录
+    m_navigationHistory.clear();
+    m_historyPosition = -1;
+    m_isNavigatingHistory = false;
+
     loadImage();
 
     ui->statusbar->showMessage(tr("已加载 ") + QString::number(m_imagePaths.size()) + tr(" 张图片"));
@@ -379,9 +392,13 @@ void MainWindow::previousImage()
         exitCropMode();
     }
 
-    // 处理默认路径自动移动
-    handleDefaultPath();
+    // 如果有历史记录，回退到历史记录中的上一张
+    if (canGoBack()) {
+        goBackInHistory();
+        return;
+    }
 
+    // 否则，在列表中循环到上一张（不移动文件）
     if (m_currentImageIndex > 0) {
         m_currentImageIndex--;
     } else {
@@ -403,9 +420,51 @@ void MainWindow::nextImage()
         exitCropMode();
     }
 
-    // 处理默认路径自动移动
-    handleDefaultPath();
+    // 如果有前进历史，清除它
+    while (m_historyPosition < m_navigationHistory.size() - 1) {
+        m_navigationHistory.removeLast();
+    }
 
+    // 记录当前图片路径到历史（在移动文件之前）
+    if (m_currentImageIndex >= 0 && m_currentImageIndex < m_imagePaths.size()) {
+        QString currentPath = m_imagePaths.at(m_currentImageIndex);
+        // 只记录当前文件夹中的图片（不记录已在默认路径的图片）
+        QFileInfo fileInfo(currentPath);
+        if (fileInfo.absolutePath() == m_currentFolderPath) {
+            if (m_navigationHistory.isEmpty() || m_navigationHistory.last() != currentPath) {
+                m_navigationHistory.append(currentPath);
+                m_historyPosition++;
+            }
+        }
+    }
+
+    // 处理默认路径自动移动（与原C#项目逻辑一致）
+    if (m_settings->getDefaultPathCheck()) {
+        QString defaultPath = m_settings->getDefaultPath();
+        if (!defaultPath.isEmpty()) {
+            if (m_currentImageIndex >= 0 && m_currentImageIndex < m_imagePaths.size()) {
+                QString sourcePath = m_imagePaths.at(m_currentImageIndex);
+                QFileInfo sourceInfo(sourcePath);
+
+                // 只有当文件在当前文件夹时才移动（避免重复移动）
+                if (sourceInfo.absolutePath() == m_currentFolderPath) {
+                    QString fileName = sourceInfo.fileName();
+                    QString targetPath = QDir(defaultPath).absoluteFilePath(fileName);
+
+                    // 只有当目标文件不存在时才移动
+                    if (!QFileInfo::exists(targetPath)) {
+                        if (QFile::rename(sourcePath, targetPath)) {
+                            // 更新列表中的路径（不移除）
+                            m_imagePaths[m_currentImageIndex] = targetPath;
+                            ui->statusbar->showMessage(tr("已移动到：") + targetPath, 2000);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 移动到列表中的下一张
     if (m_currentImageIndex < m_imagePaths.size() - 1) {
         m_currentImageIndex++;
     } else {
@@ -414,6 +473,71 @@ void MainWindow::nextImage()
     }
 
     loadImage();
+}
+
+void MainWindow::goBackInHistory()
+{
+    if (!canGoBack()) {
+        return;
+    }
+
+    // 移动到历史记录中的上一个位置
+    m_historyPosition--;
+    QString targetPath = m_navigationHistory.at(m_historyPosition);
+
+    // 在当前列表中查找目标图片
+    int targetIndex = m_imagePaths.indexOf(targetPath);
+
+    if (targetIndex >= 0) {
+        // 找到了，直接加载
+        m_currentImageIndex = targetIndex;
+        loadImage();
+    } else {
+        // 没找到，可能已经被移动或删除，从历史中移除
+        m_navigationHistory.removeAt(m_historyPosition);
+        // 递归尝试再上一个
+        if (canGoBack()) {
+            goBackInHistory();
+        }
+    }
+}
+
+void MainWindow::goForwardInHistory()
+{
+    if (!canGoForward()) {
+        return;
+    }
+
+    // 移动到历史记录中的下一个位置
+    m_historyPosition++;
+    QString targetPath = m_navigationHistory.at(m_historyPosition);
+
+    // 在当前列表中查找目标图片
+    int targetIndex = m_imagePaths.indexOf(targetPath);
+
+    if (targetIndex >= 0) {
+        // 找到了，直接加载
+        m_currentImageIndex = targetIndex;
+        loadImage();
+    } else {
+        // 没找到，从历史中移除
+        m_navigationHistory.removeAt(m_historyPosition);
+        m_historyPosition--;
+        // 递归尝试再下一个
+        if (canGoForward()) {
+            goForwardInHistory();
+        }
+    }
+}
+
+bool MainWindow::canGoBack() const
+{
+    return m_historyPosition > 0 && !m_navigationHistory.isEmpty();
+}
+
+bool MainWindow::canGoForward() const
+{
+    return m_historyPosition >= 0 && m_historyPosition < m_navigationHistory.size() - 1;
 }
 
 void MainWindow::updateWindowTitle()
@@ -473,86 +597,44 @@ void MainWindow::classifyImage(int keyIndex)
         return;
     }
 
-    QString sourcePath = m_imagePaths.at(m_currentImageIndex);
+    int oldIndex = m_currentImageIndex;
 
-    if (FileUtils::moveFile(sourcePath, targetPath)) {
-        ui->statusbar->showMessage(
-            tr("已将图片移动到：") + targetPath,
-            3000
-        );
+    // 自动切换到下一张
+    if (m_settings->getAutoNextCheck()) {
+        // 先切换到下一张（nextImage会处理默认路径移动）
+        nextImage();
 
-        // 从列表中移除当前图片
-        m_imagePaths.removeAt(m_currentImageIndex);
+        // 此时m_currentImageIndex已经指向下一张，oldIndex指向上一张
+        // 移动oldIndex的文件到分类路径
+        QString sourcePath = m_imagePaths.at(oldIndex);
+        QFileInfo sourceInfo(sourcePath);
+        QString finalTargetPath = QDir(targetPath).absoluteFilePath(sourceInfo.fileName());
 
-        // 自动切换到下一张
-        if (m_settings->getAutoNextCheck()) {
-            if (m_currentImageIndex >= m_imagePaths.size()) {
-                m_currentImageIndex = 0;
+        // 只有当目标文件不存在时才移动
+        if (!QFileInfo::exists(finalTargetPath)) {
+            if (QFile::rename(sourcePath, finalTargetPath)) {
+                // 更新列表中的路径
+                m_imagePaths[oldIndex] = finalTargetPath;
+                ui->statusbar->showMessage(tr("已移动到：") + finalTargetPath, 2000);
             }
+        }
+    } else {
+        // 不自动切换，只移动当前文件
+        QString sourcePath = m_imagePaths.at(m_currentImageIndex);
+        QFileInfo sourceInfo(sourcePath);
+        QString finalTargetPath = QDir(targetPath).absoluteFilePath(sourceInfo.fileName());
 
-            if (!m_imagePaths.isEmpty()) {
+        // 只有当目标文件不存在时才移动
+        if (!QFileInfo::exists(finalTargetPath)) {
+            if (QFile::rename(sourcePath, finalTargetPath)) {
+                // 更新列表中的路径
+                m_imagePaths[m_currentImageIndex] = finalTargetPath;
+                ui->statusbar->showMessage(tr("已移动到：") + finalTargetPath, 2000);
+
+                // 刷新显示
                 loadImage();
-            } else {
-                // 没有更多图片
-                m_currentImageIndex = -1;
-                ui->imageLabel->clear();
-                ui->imageLabel->setText(tr("没有更多图片"));
-                updateWindowTitle();
-                updateImageInfo();
             }
         }
-    } else {
-        QMessageBox::critical(
-            this,
-            tr("错误"),
-            tr("移动文件失败")
-        );
-    }
-}
-
-void MainWindow::handleDefaultPath()
-{
-    if (!m_settings->getDefaultPathCheck()) {
-        return;
-    }
-
-    QString defaultPath = m_settings->getDefaultPath();
-    if (defaultPath.isEmpty()) {
-        return;
-    }
-
-    // 如果没有当前图片，直接返回
-    if (m_currentImageIndex < 0 || m_currentImageIndex >= m_imagePaths.size()) {
-        return;
-    }
-
-    QString sourcePath = m_imagePaths.at(m_currentImageIndex);
-
-    // 移动文件到默认路径
-    if (FileUtils::moveFile(sourcePath, defaultPath)) {
-        ui->statusbar->showMessage(
-            tr("已将图片移动到默认路径：") + defaultPath,
-            3000
-        );
-
-        // 从列表中移除当前图片
-        m_imagePaths.removeAt(m_currentImageIndex);
-
-        // 调整索引：如果移除的是最后一张图片，索引需要调整
-        if (m_imagePaths.isEmpty()) {
-            // 没有更多图片了
-            m_currentImageIndex = -1;
-        } else if (m_currentImageIndex >= m_imagePaths.size()) {
-            // 如果索引超出范围，调整到最后一张
-            m_currentImageIndex = m_imagePaths.size() - 1;
-        }
-        // 否则索引保持不变（会自动指向原来的下一张图片）
-    } else {
-        QMessageBox::critical(
-            this,
-            tr("错误"),
-            tr("移动文件到默认路径失败")
-        );
     }
 }
 

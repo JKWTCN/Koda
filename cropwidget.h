@@ -22,8 +22,9 @@ public:
     /**
      * @brief 设置要裁剪的图片
      * @param image 图片
+     * @param displaySize 可选的显示尺寸，如果不提供则使用当前控件大小
      */
-    void setImage(const QImage& image);
+    void setImage(const QImage& image, const QSize& displaySize = QSize());
 
     /**
      * @brief 获取裁剪区域（相对于原图坐标）
@@ -32,7 +33,7 @@ public:
     QRect getCropRect() const;
 
     /**
-     * @brief 重置裁剪区域到图片中心
+     * @brief 重置裁剪区域到完全覆盖图片
      */
     void resetCropRect();
 
@@ -52,6 +53,11 @@ protected:
      * @brief 绘制事件
      */
     void paintEvent(QPaintEvent *event) override;
+
+    /**
+     * @brief 大小改变事件
+     */
+    void resizeEvent(QResizeEvent *event) override;
 
     /**
      * @brief 鼠标按下事件
@@ -82,6 +88,15 @@ private:
         Bottom,         ///< 底部边
         Left,           ///< 左侧边
         Right           ///< 右侧边
+    };
+
+    /**
+     * @brief 裁剪状态枚举
+     */
+    enum class CropState {
+        NoCrop,      ///< 无裁剪框
+        Creating,    ///< 正在创建裁剪框
+        Editing      ///< 编辑裁剪框
     };
 
     /**
@@ -134,6 +149,13 @@ private:
      */
     QRect constrainRect(const QRect& rect) const;
 
+    /**
+     * @brief 约束矩形在图片范围内（不考虑最小尺寸）
+     * @param rect 要限制的矩形
+     * @return 限制后的矩形
+     */
+    QRect constrainRectToImage(const QRect& rect) const;
+
 private:
     QImage m_sourceImage;           ///< 原始图片
     QRect m_cropRect;               ///< 裁剪区域（显示坐标）
@@ -147,8 +169,14 @@ private:
     QPoint m_dragStartPos;          ///< 拖动起始位置
     QRect m_dragStartRect;          ///< 拖动起始时的裁剪矩形
 
+    // 裁剪状态
+    CropState m_cropState;          ///< 当前裁剪状态
+    QPoint m_creationStartPos;      ///< 创建框的起始位置
+    QRect m_tempCreationRect;       ///< 创建过程中的临时矩形
+
     // 常量
-    static constexpr int HANDLE_SIZE = 8;     ///< 控制点大小
+    static constexpr int HANDLE_SIZE = 12;    ///< 控制点大小（增大到12像素）
+    static constexpr int HANDLE_HIT_SIZE = 16; ///< 控制点点击检测区域（比显示区域更大，更容易操作）
     static constexpr int MIN_CROP_SIZE = 50;  ///< 最小裁剪尺寸
 };
 

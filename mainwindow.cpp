@@ -726,6 +726,10 @@ void MainWindow::startCropMode()
     // 创建裁剪控件
     if (!m_cropWidget) {
         m_cropWidget = new CropWidget(this);
+
+        // 设置sizePolicy，让它像imageLabel一样扩展
+        m_cropWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
         connect(m_cropWidget, &CropWidget::cropRectChanged,
                 this, [this](const QRect& rect) {
                     ui->statusbar->showMessage(
@@ -735,7 +739,8 @@ void MainWindow::startCropMode()
                 });
     }
 
-    m_cropWidget->setImage(m_currentImage);
+    // 获取当前图片显示区域的大小，在替换前获取
+    QSize displaySize = ui->imageLabel->size();
 
     // 替换中央控件
     QWidget* centralWidget = ui->centralwidget;
@@ -752,6 +757,9 @@ void MainWindow::startCropMode()
             m_cropWidget->show();
         }
     }
+
+    // 使用之前获取的大小设置图片
+    m_cropWidget->setImage(m_currentImage, displaySize);
 
     // 添加确认/取消按钮
     QHBoxLayout* buttonLayout = new QHBoxLayout();

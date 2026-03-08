@@ -4,8 +4,13 @@
 <context>
     <name>CropWidget</name>
     <message>
-        <location filename="cropwidget.cpp" line="107"/>
+        <location filename="cropwidget.cpp" line="114"/>
         <source>没有图片</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="cropwidget.cpp" line="236"/>
+        <source>%1 x %2</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -224,7 +229,7 @@
         <location filename="mainwindow.cpp" line="301"/>
         <location filename="mainwindow.cpp" line="593"/>
         <location filename="mainwindow.cpp" line="601"/>
-        <location filename="mainwindow.cpp" line="785"/>
+        <location filename="mainwindow.cpp" line="793"/>
         <source>提示</source>
         <translation type="unfinished"></translation>
     </message>
@@ -253,7 +258,7 @@
         <location filename="mainwindow.cpp" line="264"/>
         <location filename="mainwindow.cpp" line="290"/>
         <location filename="mainwindow.cpp" line="333"/>
-        <location filename="mainwindow.cpp" line="804"/>
+        <location filename="mainwindow.cpp" line="812"/>
         <source>错误</source>
         <translation type="unfinished"></translation>
     </message>
@@ -340,42 +345,43 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="732"/>
+        <location filename="mainwindow.cpp" line="736"/>
         <source>裁剪区域: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="759"/>
+        <location filename="mainwindow.cpp" line="767"/>
         <source>确认</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="760"/>
+        <location filename="mainwindow.cpp" line="768"/>
         <source>取消</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="774"/>
+        <location filename="mainwindow.cpp" line="782"/>
         <source>裁剪模式：拖动控制点调整裁剪区域，点击确认完成裁剪</source>
+        <oldsource>裁剪模式：在图片上拖拽创建裁剪框</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="785"/>
+        <location filename="mainwindow.cpp" line="793"/>
         <source>裁剪区域太小</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="802"/>
+        <location filename="mainwindow.cpp" line="810"/>
         <source>裁剪完成并已保存</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="804"/>
+        <location filename="mainwindow.cpp" line="812"/>
         <source>保存裁剪图片失败</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="mainwindow.cpp" line="859"/>
+        <location filename="mainwindow.cpp" line="867"/>
         <source>已退出裁剪模式</source>
         <translation type="unfinished"></translation>
     </message>

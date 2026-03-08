@@ -52,6 +52,10 @@ void MainWindow::initializeUI()
     // 设置窗口初始大小
     resize(1200, 800);
 
+    // 设置焦点策略，确保主窗口能接收键盘事件
+    setFocusPolicy(Qt::StrongFocus);
+    setFocus();
+
     // 初始化缩放滑块
     ui->sliderZoom->setValue(100);
     updateZoomDisplay(DEFAULT_SCALE);
@@ -379,6 +383,9 @@ void MainWindow::loadImage()
     // 更新信息显示
     updateImageInfo();
     updateWindowTitle();
+
+    // 设置焦点到主窗口，确保快捷键可用
+    setFocus();
 }
 
 void MainWindow::previousImage()

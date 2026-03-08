@@ -1,0 +1,180 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <QMainWindow>
+#include <QLabel>
+#include <QImage>
+#include <QStringList>
+#include "appsettings.h"
+
+QT_BEGIN_NAMESPACE
+namespace Ui { class MainWindow; }
+QT_END_NAMESPACE
+
+class CropWidget; // 前向声明
+
+/**
+ * @brief 主窗口类
+ *
+ * 实现图像分类应用的主界面和核心功能
+ */
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+public:
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
+
+protected:
+    /**
+     * @brief 键盘事件处理
+     * @param event 键盘事件
+     */
+    void keyPressEvent(QKeyEvent *event) override;
+
+    /**
+     * @brief 窗口大小改变事件处理
+     * @param event 大小改变事件
+     */
+    void resizeEvent(QResizeEvent *event) override;
+
+private slots:
+    // 文件操作槽函数
+    void on_btnOpenImage_clicked();
+    void on_btnOpenFolder_clicked();
+    void on_actionOpenImage_triggered();
+    void on_actionOpenFolder_triggered();
+    void on_actionExit_triggered();
+
+    // 导航槽函数
+    void on_btnPrevious_clicked();
+    void on_btnNext_clicked();
+
+    // 功能槽函数
+    void on_btnCrop_clicked(bool checked);
+    void on_actionCrop_triggered(bool checked);
+    void on_btnSettings_clicked();
+    void on_actionSettings_triggered();
+    void on_btnSystemOpen_clicked();
+    void on_actionAbout_triggered();
+
+    // 缩放槽函数
+    void on_sliderZoom_valueChanged(int value);
+
+private:
+    /**
+     * @brief 初始化UI
+     */
+    void initializeUI();
+
+    /**
+     * @brief 连接信号和槽
+     */
+    void connectSignals();
+
+    /**
+     * @brief 打开单张图片
+     * @param filePath 图片文件路径
+     */
+    void openImage(const QString& filePath);
+
+    /**
+     * @brief 打开文件夹并加载图片
+     * @param folderPath 文件夹路径
+     */
+    void openFolder(const QString& folderPath);
+
+    /**
+     * @brief 加载并显示当前图片
+     */
+    void loadImage();
+
+    /**
+     * @brief 显示上一张图片
+     */
+    void previousImage();
+
+    /**
+     * @brief 显示下一张图片
+     */
+    void nextImage();
+
+    /**
+     * @brief 更新窗口标题
+     */
+    void updateWindowTitle();
+
+    /**
+     * @brief 更新图片信息显示
+     */
+    void updateImageInfo();
+
+    /**
+     * @brief 更新缩放显示
+     * @param scale 缩放比例
+     */
+    void updateZoomDisplay(double scale);
+
+    /**
+     * @brief 快捷键分类图片
+     * @param keyIndex 数字键索引（0-9）
+     */
+    void classifyImage(int keyIndex);
+
+    /**
+     * @brief 处理默认路径自动移动
+     */
+    void handleDefaultPath();
+
+    /**
+     * @brief 缩放图片
+     * @param scale 缩放比例
+     */
+    void scaleImage(double scale);
+
+    /**
+     * @brief 进入裁剪模式
+     */
+    void startCropMode();
+
+    /**
+     * @brief 确认裁剪
+     */
+    void confirmCrop();
+
+    /**
+     * @brief 取消裁剪
+     */
+    void cancelCrop();
+
+    /**
+     * @brief 退出裁剪模式
+     */
+    void exitCropMode();
+
+private:
+    Ui::MainWindow *ui;
+
+    // 成员变量
+    QStringList m_imagePaths;          ///< 图片路径列表
+    int m_currentImageIndex;           ///< 当前图片索引
+    QString m_currentFolderPath;       ///< 当前文件夹路径
+    QImage m_currentImage;             ///< 当前加载的图像
+    double m_scaleFactor;              ///< 缩放因子
+
+    AppSettings* m_settings;           ///< 设置管理器
+
+    // 裁剪相关
+    CropWidget* m_cropWidget;           ///< 裁剪控件
+    bool m_isCropMode;                  ///< 是否处于裁剪模式
+    QLabel* m_imageLabelBackup;         ///< 图片显示区域备份
+    QImage m_originalImage;             ///< 裁剪前的原始图片
+
+    // 常量
+    static constexpr double MIN_SCALE = 0.1;   ///< 最小缩放比例
+    static constexpr double MAX_SCALE = 3.0;   ///< 最大缩放比例
+    static constexpr double DEFAULT_SCALE = 1.0; ///< 默认缩放比例
+};
+
+#endif // MAINWINDOW_H

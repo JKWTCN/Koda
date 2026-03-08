@@ -75,6 +75,17 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
 {
     if (!event) return;
 
+    // 裁剪模式快捷键
+    if (m_isCropMode) {
+        if (event->key() == Qt::Key_Escape) {
+            cancelCrop();
+            return;
+        } else if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+            confirmCrop();
+            return;
+        }
+    }
+
     switch (event->key()) {
         case Qt::Key_Left:
             previousImage();
@@ -739,9 +750,6 @@ void MainWindow::startCropMode()
                 });
     }
 
-    // 获取当前图片显示区域的大小，在替换前获取
-    QSize displaySize = ui->imageLabel->size();
-
     // 替换中央控件
     QWidget* centralWidget = ui->centralwidget;
     QVBoxLayout* layout = qobject_cast<QVBoxLayout*>(centralWidget->layout());
@@ -758,10 +766,7 @@ void MainWindow::startCropMode()
         }
     }
 
-    // 使用之前获取的大小设置图片
-    m_cropWidget->setImage(m_currentImage, displaySize);
-
-    // 添加确认/取消按钮
+    // 添加确认/取消按钮（在设置图片之前添加，以确保获取正确的最终尺寸）
     QHBoxLayout* buttonLayout = new QHBoxLayout();
 
     QPushButton* btnConfirm = new QPushButton(tr("确认"), this);
@@ -779,7 +784,18 @@ void MainWindow::startCropMode()
         layout->insertLayout(index + 1, buttonLayout);
     }
 
-    ui->statusbar->showMessage(tr("裁剪模式：拖动控制点调整裁剪区域，点击确认完成裁剪"));
+    // 强制布局更新，确保 cropWidget 获得正确的最终尺寸（按钮已添加）
+    qApp->processEvents();
+
+    // 获取 cropWidget 的最终完整大小（按钮添加后的实际空间）
+    QSize displaySize = m_cropWidget->size();
+
+    // 传递完整大小给 cropWidget
+    m_cropWidget->setImage(m_currentImage, displaySize);
+
+    ui->statusbar->showMessage(
+        tr("裁剪模式：拖动白色控制点调整 | 拖动边框移动 | ESC取消 | Enter确认")
+    );
 }
 
 void MainWindow::confirmCrop()

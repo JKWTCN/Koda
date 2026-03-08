@@ -12,6 +12,9 @@ CropWidget::CropWidget(QWidget *parent)
     , m_isResizing(false)
     , m_activeHandle(HandleType::None)
     , m_cropState(CropState::NoCrop)
+    , m_handleVisualState(HandleVisualState::Normal)
+    , m_hoverHandle(HandleType::None)
+    , m_mousePos(0, 0)
 {
     setMouseTracking(true);
     setMinimumSize(200, 200);
@@ -33,13 +36,26 @@ void CropWidget::setImage(const QImage& image, const QSize& displaySize)
         // 计算图片显示区域（居中显示）
         QSize targetSize = displaySize.isEmpty() ? size() : displaySize;
         QSize imageSize = image.size();
-        m_scaleFactor = qMin(
-            static_cast<double>(targetSize.width() - 20) / imageSize.width(),
-            static_cast<double>(targetSize.height() - 20) / imageSize.height()
-        );
-        m_scaleFactor = qMin(m_scaleFactor, 1.0); // 不放大
 
-        QSize scaledSize = imageSize * m_scaleFactor;
+        // 计算可用大小（减去边距，与 displayImage 函数完全一致）
+        QSize availableSize = targetSize;
+        if (availableSize.width() > 20 && availableSize.height() > 20) {
+            availableSize -= QSize(20, 20);
+        }
+
+        // 使用与 pixmap.scaled() 一致的缩放逻辑
+        QSize scaledSize = imageSize;
+        if (imageSize.width() > availableSize.width() || imageSize.height() > availableSize.height()) {
+            // 图片太大，需要缩放
+            scaledSize = imageSize.scaled(availableSize, Qt::KeepAspectRatio);
+        }
+        // 如果图片不超过可用空间，保持原尺寸（不放大）
+
+        // 计算缩放因子（用于后续坐标转换）
+        // 使用高度计算，避免宽度舍入误差
+        m_scaleFactor = static_cast<double>(scaledSize.height()) / imageSize.height();
+
+        // 计算居中显示的矩形（基于完整的 targetSize，不是 availableSize）
         m_imageDisplayRect = QRect(
             (targetSize.width() - scaledSize.width()) / 2,
             (targetSize.height() - scaledSize.height()) / 2,
@@ -95,7 +111,13 @@ void CropWidget::paintEvent(QPaintEvent *event)
     painter.fillRect(rect(), palette().window());
 
     if (!m_sourceImage.isNull()) {
-        drawImageAndCropRect();
+        // 绘制图片
+        painter.drawImage(m_imageDisplayRect, m_sourceImage);
+
+        // 绘制裁剪框和控制点（如果有效）
+        if (m_cropRect.isValid()) {
+            drawCropRectAndHandles(painter);
+        }
     } else {
         // 显示提示文本
         painter.setPen(QPen(QColor(150, 150, 150), 2));
@@ -109,16 +131,26 @@ void CropWidget::resizeEvent(QResizeEvent *event)
 
     // 如果有图片，重新计算显示区域
     if (!m_sourceImage.isNull()) {
-        // 重新计算图片显示区域
+        // 重新计算图片显示区域（与 setImage 保持一致）
         QSize targetSize = size();
         QSize imageSize = m_sourceImage.size();
-        m_scaleFactor = qMin(
-            static_cast<double>(targetSize.width() - 20) / imageSize.width(),
-            static_cast<double>(targetSize.height() - 20) / imageSize.height()
-        );
-        m_scaleFactor = qMin(m_scaleFactor, 1.0); // 不放大
 
-        QSize scaledSize = imageSize * m_scaleFactor;
+        // 计算可用大小（减去边距）
+        QSize availableSize = targetSize;
+        if (availableSize.width() > 20 && availableSize.height() > 20) {
+            availableSize -= QSize(20, 20);
+        }
+
+        // 使用与 pixmap.scaled() 一致的缩放逻辑
+        QSize scaledSize = imageSize;
+        if (imageSize.width() > availableSize.width() || imageSize.height() > availableSize.height()) {
+            scaledSize = imageSize.scaled(availableSize, Qt::KeepAspectRatio);
+        }
+
+        // 计算缩放因子（用于后续坐标转换）
+        // 使用高度计算，避免宽度舍入误差
+        m_scaleFactor = static_cast<double>(scaledSize.height()) / imageSize.height();
+
         m_imageDisplayRect = QRect(
             (targetSize.width() - scaledSize.width()) / 2,
             (targetSize.height() - scaledSize.height()) / 2,
@@ -142,139 +174,127 @@ void CropWidget::resizeEvent(QResizeEvent *event)
     }
 }
 
-void CropWidget::drawImageAndCropRect()
+void CropWidget::drawCropRectAndHandles(QPainter& painter)
 {
-    QPainter painter(this);
-    painter.setRenderHint(QPainter::Antialiasing);
-
-    // 绘制图片
-    QImage scaledImage = m_sourceImage.scaled(
-        m_imageDisplayRect.size(),
-        Qt::KeepAspectRatio,
-        Qt::SmoothTransformation
-    );
-    painter.drawImage(m_imageDisplayRect, scaledImage);
-
-    // 绘制裁剪框和控制点
-    drawCropRectAndHandles();
-}
-
-void CropWidget::drawCropRectAndHandles()
-{
-    QPainter painter(this);
-    painter.setRenderHint(QPainter::Antialiasing);
-
     if (!m_cropRect.isValid()) {
         return;
     }
 
     // 绘制半透明遮罩（裁剪框外部）
+    painter.save();  // 保存状态
     QRegion maskRegion = rect();
     maskRegion -= m_cropRect;
     painter.setClipRegion(maskRegion);
     painter.fillRect(rect(), QColor(0, 0, 0, 100));
-    painter.setClipRegion(QRegion());
+    painter.restore();  // 恢复状态，完全清除clip状态
 
-    // 绘制裁剪框边框
-    QPen cropPen(QColor(255, 0, 0), 2);
-    painter.setPen(cropPen);
+    // 简单的白色边框（2像素）
+    painter.setPen(QPen(QColor(255, 255, 255), 2));
+    painter.setBrush(Qt::NoBrush);
     painter.drawRect(m_cropRect);
 
-    // 绘制三分线（辅助线）
-    QPen guidePen(QColor(255, 255, 255, 150), 1, Qt::DashLine);
-    painter.setPen(guidePen);
+    // 绘制8个明显的控制点
+    int handleSize = HANDLE_SIZE;  // 20像素
+    int halfSize = handleSize / 2;
 
-    // 垂直线
-    int x1 = m_cropRect.left() + m_cropRect.width() / 3;
-    int x2 = m_cropRect.left() + 2 * m_cropRect.width() / 3;
-    painter.drawLine(x1, m_cropRect.top(), x1, m_cropRect.bottom());
-    painter.drawLine(x2, m_cropRect.top(), x2, m_cropRect.bottom());
+    // 绘制四个角的控制点
+    // 左上角
+    painter.fillRect(QRect(m_cropRect.left() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.left() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize));
 
-    // 水平线
-    int y1 = m_cropRect.top() + m_cropRect.height() / 3;
-    int y2 = m_cropRect.top() + 2 * m_cropRect.height() / 3;
-    painter.drawLine(m_cropRect.left(), y1, m_cropRect.right(), y1);
-    painter.drawLine(m_cropRect.left(), y2, m_cropRect.right(), y2);
+    // 右上角
+    painter.fillRect(QRect(m_cropRect.right() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.right() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize));
 
-    // 绘制控制点（更大、更明显）
-    for (int i = 0; i <= static_cast<int>(HandleType::Right); i++) {
-        HandleType handle = static_cast<HandleType>(i);
-        if (handle != HandleType::None) {
-            QRect handleRect = getHandleRect(handle);
+    // 左下角
+    painter.fillRect(QRect(m_cropRect.left() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.left() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize));
 
-            // 绘制阴影（让控制点更立体）
-            QRect shadowRect = handleRect.adjusted(2, 2, 2, 2);
-            painter.setPen(Qt::NoPen);
-            painter.setBrush(QColor(0, 0, 0, 100));
-            painter.drawRect(shadowRect);
+    // 右下角
+    painter.fillRect(QRect(m_cropRect.right() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.right() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize));
 
-            // 绘制控制点背景（白色）
-            painter.setBrush(Qt::white);
-            painter.drawRect(handleRect);
+    // 绘制四边中点的控制点
+    // 顶部中点
+    painter.fillRect(QRect(m_cropRect.center().x() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.center().x() - halfSize, m_cropRect.top() - halfSize, handleSize, handleSize));
 
-            // 绘制控制点边框（红色，加粗）
-            painter.setPen(QPen(QColor(255, 0, 0), 2));
-            painter.setBrush(Qt::NoBrush);
-            painter.drawRect(handleRect);
-        }
-    }
+    // 底部中点
+    painter.fillRect(QRect(m_cropRect.center().x() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.center().x() - halfSize, m_cropRect.bottom() - halfSize, handleSize, handleSize));
 
-    // 实时显示尺寸（原图尺寸）
+    // 左侧中点
+    painter.fillRect(QRect(m_cropRect.left() - halfSize, m_cropRect.center().y() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.left() - halfSize, m_cropRect.center().y() - halfSize, handleSize, handleSize));
+
+    // 右侧中点
+    painter.fillRect(QRect(m_cropRect.right() - halfSize, m_cropRect.center().y() - halfSize, handleSize, handleSize), QColor(255, 255, 255));
+    painter.setPen(QPen(QColor(0, 0, 0), 3));
+    painter.drawRect(QRect(m_cropRect.right() - halfSize, m_cropRect.center().y() - halfSize, handleSize, handleSize));
+
+    // 显示裁剪尺寸
     QRect sourceRect = mapToSourceRect(m_cropRect);
     QString sizeText = tr("%1 x %2").arg(sourceRect.width()).arg(sourceRect.height());
 
-    // 绘制尺寸背景框
     QFontMetrics fontMetrics(painter.font());
     QSize textSize = fontMetrics.size(0, sizeText);
-    QRect textRect = QRect(m_cropRect.x(), m_cropRect.y() - 25,
-                          textSize.width() + 10, textSize.height() + 6);
+    QRect textRect(m_cropRect.x(), m_cropRect.y() - 25,
+                   textSize.width() + 10, textSize.height() + 6);
 
     painter.setPen(QPen(Qt::NoPen));
     painter.setBrush(QColor(0, 0, 0, 180));
     painter.drawRect(textRect);
 
-    // 绘制尺寸文字
-    painter.setPen(QPen(QColor(255, 255, 255), 2));
+    painter.setPen(QColor(255, 255, 255));
     painter.drawText(textRect, Qt::AlignCenter, sizeText);
 }
 
 QRect CropWidget::getHandleRect(HandleType handle) const
 {
     QRect rect;
-    int halfSize = HANDLE_SIZE / 2;
+    // 根据当前状态获取控制点大小
+    int handleSize = getHandleSize(m_handleVisualState);
+    int halfSize = handleSize / 2;
 
     switch (handle) {
         case HandleType::TopLeft:
             rect = QRect(m_cropRect.left() - halfSize, m_cropRect.top() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::TopRight:
             rect = QRect(m_cropRect.right() - halfSize, m_cropRect.top() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::BottomLeft:
             rect = QRect(m_cropRect.left() - halfSize, m_cropRect.bottom() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::BottomRight:
             rect = QRect(m_cropRect.right() - halfSize, m_cropRect.bottom() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::Top:
             rect = QRect(m_cropRect.center().x() - halfSize, m_cropRect.top() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::Bottom:
             rect = QRect(m_cropRect.center().x() - halfSize, m_cropRect.bottom() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::Left:
             rect = QRect(m_cropRect.left() - halfSize, m_cropRect.center().y() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         case HandleType::Right:
             rect = QRect(m_cropRect.right() - halfSize, m_cropRect.center().y() - halfSize,
-                        HANDLE_SIZE, HANDLE_SIZE);
+                        handleSize, handleSize);
             break;
         default:
             break;
@@ -285,45 +305,29 @@ QRect CropWidget::getHandleRect(HandleType handle) const
 
 CropWidget::HandleType CropWidget::hitTest(const QPoint& pos) const
 {
-    // 检查控制点（使用更大的检测区域，更容易点击）
+    if (!m_cropRect.isValid()) {
+        return HandleType::None;
+    }
+
+    // 检查8个控制点（使用更大的检测区域，更容易点击）
     int halfHitSize = HANDLE_HIT_SIZE / 2;
 
-    for (int i = static_cast<int>(HandleType::TopLeft);
-         i <= static_cast<int>(HandleType::Right); i++) {
-        HandleType handle = static_cast<HandleType>(i);
+    // 控制点中心位置和类型映射
+    QList<QPair<QPoint, HandleType>> handleCenters;
+    handleCenters.append(qMakePair(m_cropRect.topLeft(), HandleType::TopLeft));
+    handleCenters.append(qMakePair(m_cropRect.topRight(), HandleType::TopRight));
+    handleCenters.append(qMakePair(m_cropRect.bottomLeft(), HandleType::BottomLeft));
+    handleCenters.append(qMakePair(m_cropRect.bottomRight(), HandleType::BottomRight));
+    handleCenters.append(qMakePair(QPoint(m_cropRect.center().x(), m_cropRect.top()), HandleType::Top));
+    handleCenters.append(qMakePair(QPoint(m_cropRect.center().x(), m_cropRect.bottom()), HandleType::Bottom));
+    handleCenters.append(qMakePair(QPoint(m_cropRect.left(), m_cropRect.center().y()), HandleType::Left));
+    handleCenters.append(qMakePair(QPoint(m_cropRect.right(), m_cropRect.center().y()), HandleType::Right));
 
-        // 计算控制点中心位置
-        QPoint center;
-        switch (handle) {
-            case HandleType::TopLeft:
-                center = m_cropRect.topLeft();
-                break;
-            case HandleType::TopRight:
-                center = m_cropRect.topRight();
-                break;
-            case HandleType::BottomLeft:
-                center = m_cropRect.bottomLeft();
-                break;
-            case HandleType::BottomRight:
-                center = m_cropRect.bottomRight();
-                break;
-            case HandleType::Top:
-                center = QPoint(m_cropRect.center().x(), m_cropRect.top());
-                break;
-            case HandleType::Bottom:
-                center = QPoint(m_cropRect.center().x(), m_cropRect.bottom());
-                break;
-            case HandleType::Left:
-                center = QPoint(m_cropRect.left(), m_cropRect.center().y());
-                break;
-            case HandleType::Right:
-                center = QPoint(m_cropRect.right(), m_cropRect.center().y());
-                break;
-            default:
-                continue;
-        }
+    // 检查每个控制点
+    for (const auto& handlePair : handleCenters) {
+        QPoint center = handlePair.first;
+        HandleType handle = handlePair.second;
 
-        // 使用更大的区域进行检测
         QRect hitRect(center.x() - halfHitSize, center.y() - halfHitSize,
                      HANDLE_HIT_SIZE, HANDLE_HIT_SIZE);
         if (hitRect.contains(pos)) {
@@ -365,6 +369,24 @@ void CropWidget::updateCursor()
                 setCursor(Qt::ArrowCursor);
             }
             break;
+    }
+}
+
+QColor CropWidget::getHandleColor(HandleVisualState state) const
+{
+    switch (state) {
+        case HandleVisualState::Normal: return QColor(255, 255, 255);  // 白色
+        case HandleVisualState::Hover: return QColor(100, 180, 255);   // 浅蓝色
+        case HandleVisualState::Active: return QColor(100, 200, 100);  // 绿色
+        default: return QColor(255, 255, 255);
+    }
+}
+
+int CropWidget::getHandleSize(HandleVisualState state) const
+{
+    switch (state) {
+        case HandleVisualState::Hover: return HANDLE_HOVER_SIZE;
+        default: return HANDLE_SIZE;
     }
 }
 
@@ -460,6 +482,7 @@ void CropWidget::mousePressEvent(QMouseEvent *event)
         m_activeHandle = handle;
         m_isResizing = true;
         m_isDragging = true;
+        m_handleVisualState = HandleVisualState::Active;  // 设置为激活状态
         m_dragStartPos = pos;
         m_dragStartRect = m_cropRect;
     }
@@ -473,6 +496,7 @@ void CropWidget::mousePressEvent(QMouseEvent *event)
     }
 
     updateCursor();
+    update();
 }
 
 void CropWidget::mouseMoveEvent(QMouseEvent *event)
@@ -480,7 +504,16 @@ void CropWidget::mouseMoveEvent(QMouseEvent *event)
     QPoint pos = event->pos();
 
     if (!m_isDragging) {
-        // 非拖拽状态：仅更新光标
+        // 非拖拽状态：更新悬停状态
+        HandleType newHoverHandle = hitTest(pos);
+        if (newHoverHandle != m_hoverHandle) {
+            m_hoverHandle = newHoverHandle;
+            m_handleVisualState = (m_hoverHandle != HandleType::None)
+                ? HandleVisualState::Hover
+                : HandleVisualState::Normal;
+            update();  // 触发重绘以显示悬停效果
+        }
+        m_mousePos = pos;
         updateCursor();
         return;
     }
@@ -536,6 +569,7 @@ void CropWidget::mouseReleaseEvent(QMouseEvent *event)
         m_isDragging = false;
         m_isResizing = false;
         m_activeHandle = HandleType::None;
+        m_handleVisualState = HandleVisualState::Normal;  // 恢复为默认状态
         updateCursor();
         update();
     }

@@ -100,14 +100,19 @@ private:
     };
 
     /**
-     * @brief 绘制图片和裁剪框
+     * @brief 控制点视觉状态枚举
      */
-    void drawImageAndCropRect();
+    enum class HandleVisualState {
+        Normal,     ///< 默认状态：白色背景
+        Hover,      ///< 悬停状态：浅蓝色背景(QColor(100, 180, 255))
+        Active      ///< 激活状态：绿色背景(QColor(100, 200, 100))
+    };
 
     /**
      * @brief 绘制裁剪框和控制点
+     * @param painter 绘制器引用
      */
-    void drawCropRectAndHandles();
+    void drawCropRectAndHandles(QPainter& painter);
 
     /**
      * @brief 获取控制点矩形
@@ -127,6 +132,20 @@ private:
      * @brief 更新鼠标光标样式
      */
     void updateCursor();
+
+    /**
+     * @brief 获取控制点颜色
+     * @param state 视觉状态
+     * @return 对应状态的颜色
+     */
+    QColor getHandleColor(HandleVisualState state) const;
+
+    /**
+     * @brief 获取控制点大小
+     * @param state 视觉状态
+     * @return 对应状态的大小
+     */
+    int getHandleSize(HandleVisualState state) const;
 
     /**
      * @brief 将显示坐标映射到原图坐标
@@ -174,10 +193,16 @@ private:
     QPoint m_creationStartPos;      ///< 创建框的起始位置
     QRect m_tempCreationRect;       ///< 创建过程中的临时矩形
 
+    // 视觉反馈
+    HandleVisualState m_handleVisualState;  ///< 控制点视觉状态
+    HandleType m_hoverHandle;               ///< 当前悬停的控制点
+    QPoint m_mousePos;                      ///< 当前鼠标位置
+
     // 常量
-    static constexpr int HANDLE_SIZE = 12;    ///< 控制点大小（增大到12像素）
-    static constexpr int HANDLE_HIT_SIZE = 16; ///< 控制点点击检测区域（比显示区域更大，更容易操作）
-    static constexpr int MIN_CROP_SIZE = 50;  ///< 最小裁剪尺寸
+    static constexpr int HANDLE_SIZE = 20;        ///< 控制点大小（增大到20像素）
+    static constexpr int HANDLE_HIT_SIZE = 26;    ///< 控制点点击检测区域（增大到26像素）
+    static constexpr int HANDLE_HOVER_SIZE = 24;  ///< 悬停时控制点大小（24x24）
+    static constexpr int MIN_CROP_SIZE = 50;      ///< 最小裁剪尺寸
 };
 
 #endif // CROPWIDGET_H

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(ClassifyImage LANGUAGES CXX)
+project(Koda LANGUAGES CXX)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -27,10 +27,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt5 COMPONENTS Widgets Gui LinguistTools REQUIRED)
 
-set(TS_FILES ClassifyImage_zh_CN.ts)
+set(TS_FILES Koda_zh_CN.ts)
 
 if(ANDROID)
-  add_library(ClassifyImage SHARED
+  add_library(Koda SHARED
     main.cpp
     mainwindow.cpp
     mainwindow.h
@@ -51,7 +51,7 @@ if(ANDROID)
     ${TS_FILES}
   )
 else()
-  add_executable(ClassifyImage WIN32
+  add_executable(Koda WIN32
     main.cpp
     mainwindow.cpp
     mainwindow.h
@@ -74,6 +74,6 @@ else()
   )
 endif()
 
-target_link_libraries(ClassifyImage PRIVATE Qt5::Widgets Qt5::Gui)
+target_link_libraries(Koda PRIVATE Qt5::Widgets Qt5::Gui)
 
 qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})

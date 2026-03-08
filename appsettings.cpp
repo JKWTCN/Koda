@@ -5,7 +5,7 @@ AppSettings::AppSettings()
 {
     // 使用 INI 格式存储配置文件
     // 组织名和应用程序名用于确定配置文件位置
-    m_settings = new QSettings("ClassifyImage", "ClassifyImage");
+    m_settings = new QSettings("Koda", "Koda");
 }
 
 AppSettings::~AppSettings()

@@ -164,7 +164,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         case Qt::Key_8:
         case Qt::Key_9:
             // 数字键分类
-            classifyImage(event->key() - Qt::Key_0);
+            Koda(event->key() - Qt::Key_0);
             break;
 
         default:
@@ -724,7 +724,7 @@ void MainWindow::updateZoomDisplay(double scale)
     ui->lblZoomValue->setText(QString::number(static_cast<int>(scale * 100)) + "%");
 }
 
-void MainWindow::classifyImage(int keyIndex)
+void MainWindow::Koda(int keyIndex)
 {
     if (m_currentImageIndex < 0 || m_currentImageIndex >= m_imagePaths.size()) {
         QMessageBox::information(this, tr("提示"), tr("请先打开图片"));

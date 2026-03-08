@@ -164,7 +164,7 @@ private:
      * @brief 快捷键分类图片
      * @param keyIndex 数字键索引（0-9）
      */
-    void classifyImage(int keyIndex);
+    void Koda(int keyIndex);
 
     /**
      * @brief 缩放图片

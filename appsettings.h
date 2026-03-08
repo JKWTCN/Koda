@@ -122,6 +122,38 @@ public:
      */
     void setFileOrderCombo(int index);
 
+    // ==================== 快捷键设置 ====================
+
+    /**
+     * @brief 获取功能对应的快捷键
+     * @param actionId 功能ID（如 "OpenImage", "PreviousImage" 等）
+     * @return 快捷键字符串，如果未设置则返回空字符串
+     */
+    QString getShortcut(const QString& actionId) const;
+
+    /**
+     * @brief 设置功能对应的快捷键
+     * @param actionId 功能ID
+     * @param shortcut 快捷键字符串（如 "Ctrl+O"）
+     */
+    void setShortcut(const QString& actionId, const QString& shortcut);
+
+    /**
+     * @brief 重置单个快捷键为默认值
+     * @param actionId 功能ID
+     */
+    void resetShortcut(const QString& actionId);
+
+    /**
+     * @brief 重置所有快捷键为默认值
+     */
+    void resetAllShortcuts();
+
+    /**
+     * @brief 立即同步设置到磁盘
+     */
+    void sync();
+
 private:
     /**
      * @brief 私有构造函数（单例模式）
@@ -132,6 +164,13 @@ private:
      * @brief 析构函数
      */
     ~AppSettings();
+
+    /**
+     * @brief 获取功能ID对应的默认快捷键
+     * @param actionId 功能ID
+     * @return 默认快捷键字符串
+     */
+    QString getActionIdDefaultShortcut(const QString& actionId) const;
 
     QSettings* m_settings;  ///< QSettings对象指针
 };

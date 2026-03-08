@@ -1,4 +1,5 @@
 #include "appsettings.h"
+#include <QHash>
 
 AppSettings::AppSettings()
 {
@@ -99,4 +100,60 @@ int AppSettings::getFileOrderCombo() const
 void AppSettings::setFileOrderCombo(int index)
 {
     m_settings->setValue("file_order_combo", index);
+}
+
+// ==================== 快捷键设置 ====================
+
+QString AppSettings::getShortcut(const QString& actionId) const
+{
+    if (actionId.isEmpty()) {
+        return QString();
+    }
+    return m_settings->value("Shortcuts/" + actionId, getActionIdDefaultShortcut(actionId)).toString();
+}
+
+void AppSettings::setShortcut(const QString& actionId, const QString& shortcut)
+{
+    if (actionId.isEmpty()) {
+        return;
+    }
+    m_settings->setValue("Shortcuts/" + actionId, shortcut);
+}
+
+void AppSettings::resetShortcut(const QString& actionId)
+{
+    if (actionId.isEmpty()) {
+        return;
+    }
+    // 移除自定义快捷键，下次读取时会使用默认值
+    m_settings->remove("Shortcuts/" + actionId);
+}
+
+void AppSettings::resetAllShortcuts()
+{
+    // 移除所有快捷键设置
+    m_settings->remove("Shortcuts");
+}
+
+QString AppSettings::getActionIdDefaultShortcut(const QString& actionId) const
+{
+    // 返回各个功能的默认快捷键
+    static const QHash<QString, QString> defaultShortcuts = {
+        {"OpenImage", "Ctrl+O"},
+        {"OpenFolder", "Ctrl+F"},
+        {"PreviousImage", "Left"},
+        {"NextImage", "Right"},
+        {"Crop", "Ctrl+C"},
+        {"CopyToClipboard", "Ctrl+Shift+C"},
+        {"Settings", "Ctrl+S"},
+        {"SystemOpen", ""},
+        {"Exit", "Ctrl+Q"}
+    };
+
+    return defaultShortcuts.value(actionId, QString());
+}
+
+void AppSettings::sync()
+{
+    m_settings->sync();
 }

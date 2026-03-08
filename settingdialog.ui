@@ -371,6 +371,68 @@
        </item>
       </layout>
      </widget>
+     <widget class="QWidget" name="tabShortcuts">
+      <attribute name="title">
+       <string>快捷键设置</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_Shortcuts">
+       <item>
+        <widget class="QLabel" name="lblShortcutsInfo">
+         <property name="text">
+          <string>自定义各个功能的快捷键：</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableShortcuts">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="selectionMode">
+          <set>QAbstractItemView::SingleSelection</set>
+         </property>
+         <property name="selectionBehavior">
+          <set>QAbstractItemView::SelectRows</set>
+         </property>
+         <column>
+          <property name="text">
+           <string>功能名称</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>快捷键</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_ShortcutButtons">
+         <item>
+          <widget class="QPushButton" name="btnEditShortcut">
+           <property name="text">
+            <string>编辑快捷键</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnClearShortcut">
+           <property name="text">
+            <string>清除快捷键</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnResetAllShortcuts">
+           <property name="text">
+            <string>全部重置</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
      <widget class="QWidget" name="tabAbout">
       <attribute name="title">
        <string>关于</string>

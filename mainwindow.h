@@ -5,11 +5,14 @@
 #include <QLabel>
 #include <QImage>
 #include <QStringList>
+#include <QHash>
 #include "appsettings.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
+
+class QAction;
 
 class CropWidget; // 前向声明
 
@@ -34,10 +37,24 @@ protected:
     void keyPressEvent(QKeyEvent *event) override;
 
     /**
+     * @brief 事件过滤器，用于调试
+     * @param obj 目标对象
+     * @param event 事件
+     * @return 是否处理了事件
+     */
+    bool eventFilter(QObject *obj, QEvent *event) override;
+
+    /**
      * @brief 窗口大小改变事件处理
      * @param event 大小改变事件
      */
     void resizeEvent(QResizeEvent *event) override;
+
+    /**
+     * @brief 窗口显示事件处理
+     * @param event 显示事件
+     */
+    void showEvent(QShowEvent *event) override;
 
 private slots:
     // 文件操作槽函数
@@ -50,13 +67,18 @@ private slots:
     // 导航槽函数
     void on_btnPrevious_clicked();
     void on_btnNext_clicked();
+    void on_actionPrevious_triggered();
+    void on_actionNext_triggered();
 
     // 功能槽函数
     void on_btnCrop_clicked(bool checked);
     void on_actionCrop_triggered(bool checked);
+    void on_btnCopyToClipboard_clicked();
+    void on_actionCopyToClipboard_triggered();
     void on_btnSettings_clicked();
     void on_actionSettings_triggered();
     void on_btnSystemOpen_clicked();
+    void on_actionSystemOpen_triggered();
     void on_actionAbout_triggered();
 
     // 缩放槽函数
@@ -170,6 +192,18 @@ private:
      */
     void exitCropMode();
 
+    /**
+     * @brief 设置快捷键
+     */
+    void setupShortcuts();
+
+    /**
+     * @brief 应用快捷键
+     * @param actionId 功能ID
+     * @param shortcut 快捷键
+     */
+    void applyShortcut(const QString& actionId, const QKeySequence& shortcut);
+
 private:
     Ui::MainWindow *ui;
 
@@ -181,6 +215,9 @@ private:
     double m_scaleFactor;              ///< 缩放因子
 
     AppSettings* m_settings;           ///< 设置管理器
+
+    // 快捷键管理
+    QHash<QString, QAction*> m_actions;  ///< 功能ID到QAction的映射
 
     // 导航历史
     QList<QString> m_navigationHistory;    ///< 导航历史记录（存储图片路径）

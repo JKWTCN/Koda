@@ -80,6 +80,22 @@
        </widget>
       </item>
       <item>
+       <widget class="QPushButton" name="btnCopyToClipboard">
+        <property name="text">
+         <string>复制</string>
+        </property>
+        <property name="toolTip">
+         <string>复制图片到剪切板</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>80</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="btnSettings">
         <property name="text">
          <string>设置</string>
@@ -260,6 +276,7 @@
      <string>工具</string>
     </property>
     <addaction name="actionCrop"/>
+    <addaction name="actionCopyToClipboard"/>
     <addaction name="actionSettings"/>
    </widget>
    <widget class="QMenu" name="menuHelp">
@@ -308,6 +325,17 @@
     <bool>true</bool>
    </property>
   </action>
+  <action name="actionCopyToClipboard">
+   <property name="text">
+    <string>复制图片到剪切板</string>
+   </property>
+   <property name="toolTip">
+    <string>将当前图片复制到系统剪切板</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+C</string>
+   </property>
+  </action>
   <action name="actionSettings">
    <property name="text">
     <string>设置</string>
@@ -319,6 +347,30 @@
   <action name="actionAbout">
    <property name="text">
     <string>关于</string>
+   </property>
+  </action>
+  <action name="actionPrevious">
+   <property name="text">
+    <string>上一张</string>
+   </property>
+   <property name="toolTip">
+    <string>查看上一张图片</string>
+   </property>
+  </action>
+  <action name="actionNext">
+   <property name="text">
+    <string>下一张</string>
+   </property>
+   <property name="toolTip">
+    <string>查看下一张图片</string>
+   </property>
+  </action>
+  <action name="actionSystemOpen">
+   <property name="text">
+    <string>系统默认打开</string>
+   </property>
+   <property name="toolTip">
+    <string>在系统默认程序中打开当前图片</string>
    </property>
   </action>
  </widget>

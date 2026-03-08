@@ -15,6 +15,8 @@
 #include <QDialogButtonBox>
 #include <QResizeEvent>
 #include <QTimer>
+#include <QApplication>
+#include <QClipboard>
 
 // 定义静态常量成员
 constexpr double MainWindow::MIN_SCALE;
@@ -36,6 +38,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     initializeUI();
     connectSignals();
+    setupShortcuts();
 }
 
 MainWindow::~MainWindow()
@@ -47,6 +50,36 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::setupShortcuts()
+{
+    // 注册所有可以绑定快捷键的 action
+    m_actions["OpenImage"] = ui->actionOpenImage;
+    m_actions["OpenFolder"] = ui->actionOpenFolder;
+    m_actions["PreviousImage"] = ui->actionPrevious;
+    m_actions["NextImage"] = ui->actionNext;
+    m_actions["Crop"] = ui->actionCrop;
+    m_actions["CopyToClipboard"] = ui->actionCopyToClipboard;
+    m_actions["Settings"] = ui->actionSettings;
+    m_actions["SystemOpen"] = ui->actionSystemOpen;
+    m_actions["Exit"] = ui->actionExit;
+
+    // 从设置加载并应用快捷键
+    for (auto it = m_actions.begin(); it != m_actions.end(); ++it) {
+        QString shortcutStr = m_settings->getShortcut(it.key());
+        if (!shortcutStr.isEmpty() && it.value() != nullptr) {
+            QKeySequence shortcut(shortcutStr);
+            it.value()->setShortcut(shortcut);
+        }
+    }
+}
+
+void MainWindow::applyShortcut(const QString& actionId, const QKeySequence& shortcut)
+{
+    if (m_actions.contains(actionId) && m_actions[actionId] != nullptr) {
+        m_actions[actionId]->setShortcut(shortcut);
+    }
+}
+
 void MainWindow::initializeUI()
 {
     // 设置窗口初始大小
@@ -55,6 +88,24 @@ void MainWindow::initializeUI()
     // 设置焦点策略，确保主窗口能接收键盘事件
     setFocusPolicy(Qt::StrongFocus);
     setFocus();
+
+    // 防止子控件抢占焦点
+    ui->imageLabel->setFocusPolicy(Qt::NoFocus);
+    ui->sliderZoom->setFocusPolicy(Qt::NoFocus);
+    ui->lblResolution->setFocusPolicy(Qt::NoFocus);
+    ui->lblFileSize->setFocusPolicy(Qt::NoFocus);
+    ui->lblZoom->setFocusPolicy(Qt::NoFocus);
+    ui->lblZoomValue->setFocusPolicy(Qt::NoFocus);
+
+    // 防止按钮抢占焦点
+    ui->btnPrevious->setFocusPolicy(Qt::NoFocus);
+    ui->btnNext->setFocusPolicy(Qt::NoFocus);
+    ui->btnCrop->setFocusPolicy(Qt::NoFocus);
+    ui->btnCopyToClipboard->setFocusPolicy(Qt::NoFocus);
+    ui->btnSettings->setFocusPolicy(Qt::NoFocus);
+    ui->btnOpenImage->setFocusPolicy(Qt::NoFocus);
+    ui->btnOpenFolder->setFocusPolicy(Qt::NoFocus);
+    ui->btnSystemOpen->setFocusPolicy(Qt::NoFocus);
 
     // 初始化缩放滑块
     ui->sliderZoom->setValue(100);
@@ -67,6 +118,9 @@ void MainWindow::initializeUI()
 void MainWindow::connectSignals()
 {
     // 信号和槽的连接已在 .ui 文件中通过命名约定自动连接
+
+    // 为应用程序安装事件过滤器，监控所有键盘事件
+    qApp->installEventFilter(this);
 }
 
 // ==================== 键盘事件处理 ====================
@@ -130,6 +184,52 @@ void MainWindow::resizeEvent(QResizeEvent *event)
     }
 }
 
+bool MainWindow::eventFilter(QObject *obj, QEvent *event)
+{
+    if (event->type() == QEvent::KeyPress) {
+        QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
+
+        // 构建正确的快捷键序列
+        int keyInt = keyEvent->key();
+        if (keyEvent->modifiers() & Qt::ControlModifier) {
+            keyInt |= Qt::CTRL;
+        }
+        if (keyEvent->modifiers() & Qt::ShiftModifier) {
+            keyInt |= Qt::SHIFT;
+        }
+        if (keyEvent->modifiers() & Qt::AltModifier) {
+            keyInt |= Qt::ALT;
+        }
+
+        QKeySequence keySeq(keyInt);
+
+        // 检查是否匹配任何已设置的action快捷键
+        for (auto it = m_actions.begin(); it != m_actions.end(); ++it) {
+            if (it.value() != nullptr) {
+                QKeySequence actionShortcut = it.value()->shortcut();
+                if (!actionShortcut.isEmpty()) {
+                    // 如果完全匹配，触发action并阻止事件继续传递
+                    if (actionShortcut.matches(keySeq) == QKeySequence::ExactMatch) {
+                        it.value()->trigger();
+                        return true; // 阻止事件继续传递
+                    }
+                }
+            }
+        }
+    }
+    return QMainWindow::eventFilter(obj, event);
+}
+
+void MainWindow::showEvent(QShowEvent *event)
+{
+    QMainWindow::showEvent(event);
+    // 窗口显示时确保获得焦点
+    QTimer::singleShot(0, this, [this]() {
+        activateWindow();
+        setFocus();
+    });
+}
+
 // ==================== 文件操作槽函数 ====================
 
 void MainWindow::on_btnOpenImage_clicked()
@@ -186,6 +286,16 @@ void MainWindow::on_btnNext_clicked()
     nextImage();
 }
 
+void MainWindow::on_actionPrevious_triggered()
+{
+    previousImage();
+}
+
+void MainWindow::on_actionNext_triggered()
+{
+    nextImage();
+}
+
 // ==================== 功能槽函数 ====================
 
 void MainWindow::on_btnCrop_clicked(bool checked)
@@ -208,6 +318,27 @@ void MainWindow::on_actionCrop_triggered(bool checked)
     }
 }
 
+void MainWindow::on_btnCopyToClipboard_clicked()
+{
+    on_actionCopyToClipboard_triggered();
+}
+
+void MainWindow::on_actionCopyToClipboard_triggered()
+{
+    if (m_currentImage.isNull()) {
+        QMessageBox::information(this, tr("提示"), tr("请先打开一张图片"));
+        return;
+    }
+
+    QClipboard* clipboard = QApplication::clipboard();
+    if (clipboard) {
+        clipboard->setImage(m_currentImage);
+        ui->statusbar->showMessage(tr("图片已复制到剪切板"), 2000);
+    } else {
+        QMessageBox::warning(this, tr("错误"), tr("无法访问系统剪切板"));
+    }
+}
+
 void MainWindow::on_btnSettings_clicked()
 {
     on_actionSettings_triggered();
@@ -225,6 +356,13 @@ void MainWindow::on_actionSettings_triggered()
         // 模态窗口
         dialog.exec();
     }
+
+    // 重新应用快捷键
+    setupShortcuts();
+
+    // 确保主窗口重新获得焦点
+    activateWindow();
+    setFocus();
 }
 
 void MainWindow::on_btnSystemOpen_clicked()
@@ -235,6 +373,11 @@ void MainWindow::on_btnSystemOpen_clicked()
     } else {
         QMessageBox::information(this, tr("提示"), tr("没有打开的图片"));
     }
+}
+
+void MainWindow::on_actionSystemOpen_triggered()
+{
+    on_btnSystemOpen_clicked();
 }
 
 void MainWindow::on_actionAbout_triggered()
@@ -396,6 +539,7 @@ void MainWindow::loadImage()
     updateWindowTitle();
 
     // 设置焦点到主窗口，确保快捷键可用
+    activateWindow();
     setFocus();
 }
 

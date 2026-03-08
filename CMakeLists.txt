@@ -44,6 +44,8 @@ if(ANDROID)
     settingdialog.cpp
     settingdialog.h
     settingdialog.ui
+    shortcuteditdialog.cpp
+    shortcuteditdialog.h
     cropwidget.cpp
     cropwidget.h
     ${TS_FILES}
@@ -63,6 +65,8 @@ else()
     settingdialog.cpp
     settingdialog.h
     settingdialog.ui
+    shortcuteditdialog.cpp
+    shortcuteditdialog.h
     cropwidget.cpp
     cropwidget.h
     ${TS_FILES}

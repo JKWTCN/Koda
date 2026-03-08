@@ -548,7 +548,7 @@ void MainWindow::updateWindowTitle()
         setWindowTitle(QString("(%1/%2) %3 - 图像分类工具")
                       .arg(m_currentImageIndex + 1)
                       .arg(m_imagePaths.size())
-                      .arg(fileInfo.fileName()));
+                      .arg(fileInfo.absoluteFilePath()));
     } else {
         setWindowTitle(tr("图像分类工具"));
     }

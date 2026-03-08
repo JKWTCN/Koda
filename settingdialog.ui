@@ -252,13 +252,6 @@
             </property>
            </widget>
           </item>
-          <item>
-           <widget class="QCheckBox" name="checkEasterEgg">
-            <property name="text">
-             <string>启用彩蛋功能</string>
-            </property>
-           </widget>
-          </item>
          </layout>
         </widget>
        </item>

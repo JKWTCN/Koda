@@ -67,16 +67,6 @@ void AppSettings::setControlMainSettingWindowsCheck(bool checked)
     m_settings->setValue("control_main_setting_windows_check", checked);
 }
 
-bool AppSettings::getMyGOEasterEggCheck() const
-{
-    return m_settings->value("MyGO_easter_egg_check", false).toBool();
-}
-
-void AppSettings::setMyGOEasterEggCheck(bool checked)
-{
-    m_settings->setValue("MyGO_easter_egg_check", checked);
-}
-
 // ==================== 默认路径设置 ====================
 
 bool AppSettings::getDefaultPathCheck() const

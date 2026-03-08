@@ -85,7 +85,6 @@ void SettingDialog::loadSettings()
     ui->checkAutoNext->setChecked(m_settings->getAutoNextCheck());
     ui->checkMutKind->setChecked(m_settings->getMutKindCheck());
     ui->checkControlMainWindow->setChecked(m_settings->getControlMainSettingWindowsCheck());
-    ui->checkEasterEgg->setChecked(m_settings->getMyGOEasterEggCheck());
 
     // 加载默认路径设置
     ui->checkDefaultPath->setChecked(m_settings->getDefaultPathCheck());
@@ -106,7 +105,6 @@ void SettingDialog::saveSettings()
     m_settings->setAutoNextCheck(ui->checkAutoNext->isChecked());
     m_settings->setMutKindCheck(ui->checkMutKind->isChecked());
     m_settings->setControlMainSettingWindowsCheck(ui->checkControlMainWindow->isChecked());
-    m_settings->setMyGOEasterEggCheck(ui->checkEasterEgg->isChecked());
 
     // 保存默认路径设置
     m_settings->setDefaultPathCheck(ui->checkDefaultPath->isChecked());
@@ -194,7 +192,6 @@ void SettingDialog::on_btnReset_clicked()
         ui->checkAutoNext->setChecked(true);
         ui->checkMutKind->setChecked(false);
         ui->checkControlMainWindow->setChecked(false);
-        ui->checkEasterEgg->setChecked(false);
         ui->checkDefaultPath->setChecked(false);
         ui->editDefaultPath->clear();
         ui->comboFileOrder->setCurrentIndex(0);

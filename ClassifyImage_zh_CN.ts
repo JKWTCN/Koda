@@ -384,26 +384,26 @@
     <name>SettingDialog</name>
     <message>
         <location filename="settingdialog.ui" line="14"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="435"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="429"/>
         <location filename="settingdialog.cpp" line="73"/>
         <source>设置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="24"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="457"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="451"/>
         <source>按键配置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="30"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="436"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="430"/>
         <source>配置数字键 0-9 对应的分类路径：</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="39"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="437"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="431"/>
         <source>数字键 0:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -418,7 +418,10 @@
         <location filename="settingdialog.ui" line="168"/>
         <location filename="settingdialog.ui" line="185"/>
         <location filename="settingdialog.ui" line="202"/>
-        <location filename="settingdialog.ui" line="293"/>
+        <location filename="settingdialog.ui" line="286"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="432"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="434"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="436"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="438"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="440"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="442"/>
@@ -426,208 +429,206 @@
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="446"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="448"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="450"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="452"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="454"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="456"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="466"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="459"/>
         <source>浏览...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="56"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="439"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="433"/>
         <source>数字键 1:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="73"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="441"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="435"/>
         <source>数字键 2:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="90"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="443"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="437"/>
         <source>数字键 3:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="107"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="445"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="439"/>
         <source>数字键 4:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="124"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="447"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="441"/>
         <source>数字键 5:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="141"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="449"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="443"/>
         <source>数字键 6:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="158"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="451"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="445"/>
         <source>数字键 7:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="175"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="453"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="447"/>
         <source>数字键 8:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="192"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="455"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="449"/>
         <source>数字键 9:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="225"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="478"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="471"/>
         <source>软件配置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="231"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="458"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="452"/>
         <source>行为设置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="237"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="459"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="453"/>
         <source>分类后自动切换到下一张图片</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="244"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="460"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="454"/>
         <source>多种类分类模式（预留功能）</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="settingdialog.ui" line="251"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="461"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="455"/>
         <source>设置窗口使用非模态模式</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="258"/>
+        <location filename="settingdialog.ui" line="314"/>
         <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="462"/>
-        <source>启用彩蛋功能</source>
+        <source>创建时间降序</source>
+        <oldsource>启用彩蛋功能</oldsource>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="268"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="463"/>
+        <location filename="settingdialog.ui" line="261"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="456"/>
         <source>默认路径设置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="274"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="464"/>
+        <location filename="settingdialog.ui" line="267"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="457"/>
         <source>启用默认路径自动移动</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="283"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="465"/>
+        <location filename="settingdialog.ui" line="276"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="458"/>
         <source>默认路径:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="305"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="467"/>
+        <location filename="settingdialog.ui" line="298"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="460"/>
         <source>文件排序方式</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="313"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="468"/>
+        <location filename="settingdialog.ui" line="306"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="461"/>
         <source>排序方式:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="321"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="469"/>
+        <location filename="settingdialog.ui" line="314"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="462"/>
         <source>创建时间降序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="326"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="470"/>
+        <location filename="settingdialog.ui" line="319"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="463"/>
         <source>创建时间升序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="331"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="471"/>
+        <location filename="settingdialog.ui" line="324"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="464"/>
         <source>文件名降序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="336"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="472"/>
+        <location filename="settingdialog.ui" line="329"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="465"/>
         <source>文件名升序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="341"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="473"/>
+        <location filename="settingdialog.ui" line="334"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="466"/>
         <source>文件大小降序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="346"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="474"/>
+        <location filename="settingdialog.ui" line="339"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="467"/>
         <source>文件大小升序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="351"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="475"/>
+        <location filename="settingdialog.ui" line="344"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="468"/>
         <source>修改时间降序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="356"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="476"/>
+        <location filename="settingdialog.ui" line="349"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="469"/>
         <source>修改时间升序</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="383"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="488"/>
+        <location filename="settingdialog.ui" line="376"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="481"/>
         <source>关于</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="389"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="479"/>
+        <location filename="settingdialog.ui" line="382"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="472"/>
         <source>&lt;h2&gt;图像分类工具&lt;/h2&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="399"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="480"/>
+        <location filename="settingdialog.ui" line="392"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="473"/>
         <source>版本 1.0</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="409"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="481"/>
+        <location filename="settingdialog.ui" line="402"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="474"/>
         <source>一个简单易用的图像分类和浏览工具</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.ui" line="422"/>
-        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="482"/>
+        <location filename="settingdialog.ui" line="415"/>
+        <location filename="build/ClassifyImage_autogen/include/ui_settingdialog.h" line="475"/>
         <source>主要功能：
 • 快捷键分类（数字键 0-9）
 • 图片裁剪
@@ -637,22 +638,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.cpp" line="128"/>
+        <location filename="settingdialog.cpp" line="126"/>
         <source>选择分类路径</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.cpp" line="155"/>
+        <location filename="settingdialog.cpp" line="153"/>
         <source>选择默认路径</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.cpp" line="182"/>
+        <location filename="settingdialog.cpp" line="180"/>
         <source>确认重置</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="settingdialog.cpp" line="183"/>
+        <location filename="settingdialog.cpp" line="181"/>
         <source>确定要重置所有设置为默认值吗？</source>
         <translation type="unfinished"></translation>
     </message>

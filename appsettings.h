@@ -78,18 +78,6 @@ public:
      */
     void setControlMainSettingWindowsCheck(bool checked);
 
-    /**
-     * @brief 获取彩蛋功能设置
-     * @return true表示启用彩蛋，false表示不启用
-     */
-    bool getMyGOEasterEggCheck() const;
-
-    /**
-     * @brief 设置彩蛋功能
-     * @param checked true表示启用，false表示不启用
-     */
-    void setMyGOEasterEggCheck(bool checked);
-
     // ==================== 默认路径设置 ====================
 
     /**
